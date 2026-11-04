@@ -9,11 +9,12 @@ type Publicacion = {
   precioPorM2: number;
 };
 
-const ciudad = 'palermo';
-const PRECIO_MAXIMO_TOTAL = int; // Precio máximo total en USD
+// Search settings (override with environment variables)
+const ciudad = process.env.CITY ?? 'palermo';
+const PRECIO_MAXIMO_TOTAL = Number(process.env.MAX_PRICE_USD ?? 150000); // Precio máximo total en USD
 const baseUrl = `https://inmuebles.mercadolibre.com.ar/departamentos/venta/${ciudad}_PriceRange_0USD-${PRECIO_MAXIMO_TOTAL}USD`;
 const PALABRAS_PROHIBIDAS = ['cochera', 'garage', 'terreno', 'local', 'oficina', 'alquiler', 'alquilo', 'estados unidos', 'monoambiente', 'mono ambiente', '1 amb', '1 ambiente', 'mono', 'monoamb', 'profesional', 'consultorio', 'consultorios']; // Palabras prohibidas para filtrar publicaciones
-const m2Min = int;  // Metros cuadrados mínimos para filtrar
+const m2Min = Number(process.env.MIN_M2 ?? 40); // Metros cuadrados mínimos para filtrar
 
 // Obtener fecha actual para el nombre del archivo
 const now = new Date();

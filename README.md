@@ -1,90 +1,47 @@
-# 🏠 Scraper de Departamentos en venta en MercadoLibre
+# MercadoLibre Apartment Scraper
 
-Este proyecto permite automatizar la extracción de publicaciones de departamentos en venta desde MercadoLibre, filtrando por ubicación, precio máximo, metros cuadrados mínimos y palabras clave excluidas.
+Playwright script that goes through MercadoLibre's "apartments for sale" listings for a neighborhood, filters them and writes the results sorted by price per square meter.
 
-Los resultados se guardan en un archivo `.txt` nombrado por ciudad y fecha, ordenados por precio por metro cuadrado.
+## Filters
 
----
+- Maximum total price (USD).
+- Minimum covered square meters.
+- Excluded keywords in the title (garage, office, studio apartment, rental, etc.).
 
-## ⚙️ Requisitos
-
-- **Node.js** (versión 18 o superior recomendada)  
-  https://nodejs.org/
-
----
-
-## 📦 Instalación
+## Setup
 
 ```bash
 npm install
+npx playwright install chromium
 ```
 
-```bash
-npx playwright install
-```
-
----
-
-## 🛠️ Configuración
-
-Editá los siguientes valores en el script `mercadolibre-departamentos-scrap.ts`:
-
-```ts
-const ciudad;                      
-const PRECIO_MAXIMO_TOTAL;            
-const m2Min;                              
-const PALABRAS_PROHIBIDAS = [];
-```
-
----
-
-## 🚀 Ejecución
-
-Para correr el scraper:
+## Run
 
 ```bash
 npx ts-node mercadolibre-departamentos-scrap.ts
 ```
 
-> Se abrirá un navegador Chromium y navegará automáticamente por las páginas de resultados, guardando el listado filtrado.
+The search can be configured with environment variables:
 
-El resultado se guardará en un archivo con nombre como:
+| Variable | Default | Description |
+| --- | --- | --- |
+| `CITY` | `palermo` | Neighborhood/city slug used in the MercadoLibre URL |
+| `MAX_PRICE_USD` | `150000` | Maximum total price |
+| `MIN_M2` | `40` | Minimum covered area |
 
+Example:
+
+```bash
+CITY=belgrano MAX_PRICE_USD=120000 MIN_M2=50 npx ts-node mercadolibre-departamentos-scrap.ts
 ```
-palermo_06-05-2025.txt
-```
 
----
+A Chromium window opens and the script pages through the results until there are no more.
 
-## 📁 Estructura de salida
+## Output
 
-Cada archivo generado contiene:
+Results are saved to `<city>_<dd-mm-yyyy>.txt`, sorted by price per square meter:
 
 ```
 1. U$D 80000 | 75 m² cubiertos => U$D 1067 por m² cubierto
 https://inmuebles.mercadolibre.com.ar/...
-
-------------------------------------------------------
 ```
-
----
-
-## ✅ Qué filtra automáticamente
-
-- Publicaciones que contengan palabras **prohibidas** en el título.
-- Publicaciones con **menos de X m²**.
-- Publicaciones con **precio mayor al definido**.
-
----
-
-## 🧪 Notas adicionales
-
-- El navegador está en modo `headless: false` para que puedas ver lo que hace. Podés cambiarlo a `true` si querés que corra en segundo plano.
-- El script avanza por las páginas automáticamente hasta que no encuentra más resultados.
-- Solo se guardan publicaciones **válidas** y completas.
-
----
-
-## 📄 Licencia
-
-Este proyecto no tiene licencia. Usalo, adaptalo y compartilo con crédito si querés.

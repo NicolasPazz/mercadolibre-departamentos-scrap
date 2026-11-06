@@ -15,6 +15,10 @@ const PRECIO_MAXIMO_TOTAL = Number(process.env.MAX_PRICE_USD ?? 150000); // Prec
 const baseUrl = `https://inmuebles.mercadolibre.com.ar/departamentos/venta/${ciudad}_PriceRange_0USD-${PRECIO_MAXIMO_TOTAL}USD`;
 const PALABRAS_PROHIBIDAS = ['cochera', 'garage', 'terreno', 'local', 'oficina', 'alquiler', 'alquilo', 'estados unidos', 'monoambiente', 'mono ambiente', '1 amb', '1 ambiente', 'mono', 'monoamb', 'profesional', 'consultorio', 'consultorios']; // Palabras prohibidas para filtrar publicaciones
 const m2Min = Number(process.env.MIN_M2 ?? 40); // Metros cuadrados mínimos para filtrar
+if (!Number.isFinite(PRECIO_MAXIMO_TOTAL) || PRECIO_MAXIMO_TOTAL <= 0 || !Number.isFinite(m2Min) || m2Min < 0) {
+  console.error('MAX_PRICE_USD debe ser un número positivo y MIN_M2 un número no negativo.');
+  process.exit(1);
+}
 
 // Obtener fecha actual para el nombre del archivo
 const now = new Date();

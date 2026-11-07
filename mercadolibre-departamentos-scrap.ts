@@ -46,7 +46,12 @@ function logLinea(texto: string) {
     const offset = pagina === 0 ? '' : `_Desde_${pagina * 48 + 1}`;
     const url = `${baseUrl}${offset}`;
     console.log(`\nNavegando a: ${url}`);
-    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    try {
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
+    } catch (error) {
+      console.log(`Error al cargar ${url}: ${error}. Se guardan los resultados obtenidos.`);
+      break;
+    }
 
     const items = await page.$$('ol.ui-search-layout > li');
     if (items.length === 0) {

@@ -36,7 +36,7 @@ function logLinea(texto: string) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ headless: false });
+  const browser = await chromium.launch({ headless: process.env.HEADLESS === 'true' });
   const page = await browser.newPage();
 
   const publicaciones: Publicacion[] = [];

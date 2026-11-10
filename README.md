@@ -28,6 +28,7 @@ The search can be configured with environment variables:
 | `CITY` | `palermo` | Neighborhood/city slug used in the MercadoLibre URL |
 | `MAX_PRICE_USD` | `150000` | Maximum total price |
 | `MIN_M2` | `40` | Minimum covered area |
+| `HEADLESS` | `false` | Set to `true` to run the browser without a window |
 
 Example:
 

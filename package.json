@@ -13,6 +13,7 @@
     "playwright-core": "^1.52.0"
   },
   "scripts": {
+    "start": "ts-node mercadolibre-departamentos-scrap.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

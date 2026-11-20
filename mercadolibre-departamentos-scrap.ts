@@ -106,7 +106,7 @@ function logLinea(texto: string) {
         const metros = parseFloat(metrosLimpios.replace(/\./g, '').replace(',', '.').replace(/[^\d.]/g, ''));
 
         if (isNaN(precio) || isNaN(metros)) throw new Error('Datos inválidos');
-        if(metros < m2Min) continue;
+        if (metros <= 0 || metros < m2Min) continue;
 
         publicaciones.push({
           link,
